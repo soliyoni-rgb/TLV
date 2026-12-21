@@ -141,7 +141,7 @@ body.hasnudge{padding-bottom:110px}
 details{margin-top:18px}
 summary{cursor:pointer;color:var(--bd);font-weight:500;min-height:44px;display:flex;align-items:center}
 #pres{position:fixed;inset:0;z-index:50;background:#1d1418;color:#fff;display:flex;flex-direction:column}
-#pres[hidden]{display:none}
+[hidden]{display:none!important}
 .pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(2vw,12px)}
 .pbar b{font-size:18px;margin-inline-end:auto}
 .pbar button{color:#fff;min-height:40px;padding:6px 14px}
@@ -199,7 +199,7 @@ summary{cursor:pointer;color:var(--bd);font-weight:500;min-height:44px;display:f
   <div class="logo"><img src="logo.png" width="640" height="131" alt="מחוז תל אביב בתנועה מתמדת. להתחבר, ליצור, להשפיע"></div>
   </div>
   <div class="meta">
-   <div><label for="m-city">רשות</label><input id="m-city" data-k="city" placeholder="שם הרשות"></div>
+   <div><label for="m-city">רשות</label><select id="m-city" data-k="city"><option value="">בחירת רשות</option><option>תל אביב</option><option>חולון</option><option>בת ים</option><option>אזור</option><option>פתח תקווה</option><option>אור יהודה</option><option>קריית אונו</option><option>חוף השרון וכפר שמריהו</option><option>רמת השרון</option><option>הרצליה</option><option>נתניה</option><option>רמת גן</option><option>גבעתיים</option><option>בני ברק</option></select></div>
    <div><label for="m-head">ראש צוות עיר</label><input id="m-head" data-k="head"></div>
    <div><label for="m-date">מועד המפגש</label><input id="m-date" type="date" data-k="date"></div>
   </div>
@@ -490,7 +490,7 @@ function renderAll(){
  $('talk').innerHTML=talkHTML();
  const cb=([k,t])=>`<label class="sw"><input type="checkbox" data-k="chk.${k}"${S.chk[k]?' checked':''}> ${t}</label>`;
  $('chk').innerHTML=CHK.map(cb).join('');$('chk3').innerHTML=CHK3.map(cb).join('');
- for(const el of document.querySelectorAll('header [data-k],#part [data-k],#lenr input')){const v=get(S,el.dataset.k);if(el.type==='radio')el.checked=String(v)===el.value;else if(el.type==='checkbox')el.checked=!!v;else el.value=v??''}
+ for(const el of document.querySelectorAll('header [data-k],#part [data-k],#lenr input')){if(el.id==='m-city'&&S.city&&![...el.options].some(o=>o.value===S.city))el.add(new Option(S.city,S.city));const v=get(S,el.dataset.k);if(el.type==='radio')el.checked=String(v)===el.value;else if(el.type==='checkbox')el.checked=!!v;else el.value=v??''}
  update();
 }
 function scale(it){
